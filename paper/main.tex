@@ -1,0 +1,150 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.1in}
+\setlength{\oddsidemargin}{.18in}
+\setlength{\textheight}{8.5in}
+\setlength{\topmargin}{-.15in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Ndim}{d_{\rm N}}
+\newcommand{\Pdim}{d_{\rm pin}}
+\title{The Exact Natarajan Dimension of a Cartesian Product}
+\author{Lane 59 research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer the Natarajan-dimension branch of Open Question~6 of
+Hanneke, Moran, and Waknine (COLT 2024). The Natarajan dimension of
+a product is the maximum of the two marginal dimensions and the sum
+of their largest one-label fiber dimensions. We determine every possible
+product dimension for prescribed finite marginal dimensions. In particular,
+the two marginal dimensions do not by themselves determine the answer.
+\end{abstract}
+
+\section{The question and the formula}
+For nonempty classes $F\subseteq Y^X$ and $G\subseteq V^U$ on nonempty
+domains, the product $F\otimes G$ consists of the maps
+$(x,u)\mapsto (f(x),g(u))$ with $f\in F$ and $g\in G$. A finite set $S$
+is Natarajan-shattered by a class if each $s\in S$ has two different
+prescribed labels $L_s(0),L_s(1)$ and every choice of one label per point
+is realized by a member of the class. The Natarajan dimension $\Ndim$
+is the supremum of the sizes of such sets, allowing infinity. The source
+asks how the product dimension depends on the marginal dimensions
+\cite[Open Question~6, \S3.2]{hmw}; its Proposition~1 places the finite
+product dimension between the sum minus two and the sum.
+
+For $x\in X$ and an attained label $y$ at $x$, set
+$F_{x=y}=\{f\in F:f(x)=y\}$, and let
+\[
+   \Pdim(F)=\sup\{\Ndim(F_{x=y}): x\in X, y\in\{f(x):f\in F\}\}.
+\]
+Thus a witness for the fiber dimension must realize every labeling with the
+\emph{same} auxiliary label at the \emph{same} auxiliary point.
+
+\begin{theorem}\label{thm:exact}
+For arbitrary nonempty domains and nonempty classes of total concepts,
+\[
+ \Ndim(F\otimes G)=\max\big\{\Ndim(F),\ \Ndim(G),\ \Pdim(F)+\Pdim(G)\big\}.
+\]
+\end{theorem}
+
+\begin{proof}
+For the first two lower bounds, take a shattered set in one factor and
+embed it in the product using any fixed point and any fixed concept
+in the other factor.
+
+For the third lower bound, suppose $S\subseteq X$ is shattered by $F_{x_0=y_0}$
+and $T\subseteq U$ is shattered by $G_{u_0=v_0}$. Necessarily $x_0\notin S$
+and $u_0\notin T$, since these sites are constant in their respective
+fibers. Consequently
+\[
+     (S\times\{u_0\})\ \,\cup\,\ (\{x_0\}\times T)
+\]
+is a disjoint union. Prescribe the two labels at $(s,u_0)$ by pairing
+the labels of $s$ with $v_0$; at $(x_0,t)$ pair $y_0$ with the labels of $t$.
+For any requested pattern, choose $f$ in the first fiber to realize its
+$S$-part and $g$ in the second fiber to realize its $T$-part. Their product
+realizes the entire pattern. This gives a witness of size $|S|+|T|$.
+
+For the upper bound, let $E$ be shattered in the product, witnessed by
+two pair labels $L_z(0), L_z(1)$ for each $z=(x_z,u_z)\in E$. Say a
+component \emph{varies} at $z$ if the corresponding components of the
+two labels differ. If the first component varies everywhere, then the
+$x_z$ are distinct: if $x_z=x_w$ with $z\ne w$, flipping the choice only
+at $z$ while keeping the choice at $w$ fixed requires two different
+first labels at the same point. Moreover every pattern of first labels is
+realized by $F$, by projecting the corresponding product pattern.
+Thus $|E|\le\Ndim(F)$. The same argument applies if the second
+component varies everywhere.
+
+Otherwise choose $p\in E$ with first component constant and $q\in E$
+with second component constant. All witness realizations belong to the
+same first fiber at $x_p$ and second fiber at $u_q$. Partition $E$ as
+$A\sqcup B$, with $A$ the edges where the first component varies and $B$
+the remaining edges. On $B$ the second component varies because the two
+pair labels differ. The first projection is injective on $A$ and the second
+projection is injective on $B$, by the same one-choice flip argument as
+above. Extend any pattern on $A$ (respectively $B$) to all of $E$ and
+project its realization to the first (respectively second) component.
+This shows that the projected sets are shattered in the two fixed
+fibers. Hence $|E|=|A|+|B|\le\Pdim(F)+\Pdim(G)$. An edge where both
+components vary was counted only on the $A$ side. Taking suprema yields
+the asserted equality; if any term on the right is infinite, its finite
+witnesses give arbitrarily large product witnesses.
+\end{proof}
+
+\section{Exactly what the marginal dimensions imply}
+\begin{corollary}\label{cor:range}
+For prescribed finite marginal dimensions $a,b$, the possible product
+dimensions are exactly the integers in
+\[
+ \left[\max\{a,b,(a-1)_++(b-1)_+\},\ a+b\right],
+ \qquad t_+=\max(t,0).
+\]
+\end{corollary}
+\begin{proof}
+A fiber is a subclass, so $\Pdim(F)\le a$. If $a>0$, take an
+$a$-point witness, pick one of its points, and require its first label.
+All patterns on the other $a-1$ points are still realized. For $a=0$,
+any attained fiber realizes the empty pattern. Thus
+$(a-1)_+\le\Pdim(F)\le a$; likewise for $G$.
+
+For each $a>0$ the class of all binary functions on $a$ points has
+dimension $a$ and fiber dimension $a-1$: every fiber fixes one point and
+is unconstrained on the rest. Add one permanently zero point to obtain
+dimension $a$ and fiber dimension $a$ instead. Dimension zero uses one
+point with only the zero function. Taking the two constructions
+independently realizes every integer from $(a-1)_++(b-1)_+$ to $a+b$ as a
+sum of fiber dimensions. Taking the maximum with $a,b$ maps these
+integers onto exactly the displayed interval.
+\end{proof}
+
+For example, with both marginal dimensions equal to two, the product
+can have dimension two, three, or four. This is non-identifiability
+from the marginal dimensions alone, already for finite binary classes.
+The precise additional statistic is the best dimension remaining after
+fixing one attained label.
+
+\paragraph{Scope and reproducibility.}
+This settles only the explicitly named Natarajan branch, not the graph
+or Daniely--Shwartz branches. If a domain or a class is empty, the product
+has no positive-dimensional witness; the theorem is stated under
+nonemptiness so that both slice embeddings are available. The companion
+Lean proof expresses shattering via a finite indexed binary label cube;
+injectivity is proved, not built into the assumption. An independent
+integer-and-set replay checks finite products by searching directly for
+label boxes, without using the fiber formula to compute the product
+dimension.
+
+\begin{thebibliography}{9}
+\bibitem{hmw}
+S.~Hanneke, S.~Moran, and T.~Waknine.
+\newblock Open problem: Direct Sums in Learning Theory.
+\newblock In \emph{Proceedings of the 37th Conference on Learning Theory},
+PMLR~247, pp.~5325--5329, 2024.
+\newblock \url{https://proceedings.mlr.press/v247/hanneke24c.html}.
+\end{thebibliography}
+\end{document}

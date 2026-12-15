@@ -1,0 +1,22 @@
+Lean leanprover/lean4:v4.36.0 | Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lock: /tmp/math-sprint-lean-build.lock (exclusive flock)
+
+$ ./lean/build.sh build
+ℹ [1392/1394] Built ProductNatarajan (1.3s)
+info: ProductNatarajan.lean:367:0: 'ProductNatarajan.product_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ProductNatarajan.lean:368:0: 'ProductNatarajan.product_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ProductNatarajan.lean:369:0: 'ProductNatarajan.sharp_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ProductNatarajan.lean:370:0: 'ProductNatarajan.full_cube_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ProductNatarajan.lean:371:0: 'ProductNatarajan.full_cube_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ProductNatarajan.lean:372:0: 'ProductNatarajan.every_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1394 jobs).
+exit status: 0
+
+$ ./lean/build.sh check
+'ProductNatarajan.product_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductNatarajan.product_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductNatarajan.sharp_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductNatarajan.full_cube_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductNatarajan.full_cube_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductNatarajan.every_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit status: 0
