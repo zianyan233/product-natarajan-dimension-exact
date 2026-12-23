@@ -1,5 +1,7 @@
 # The exact Natarajan dimension of a Cartesian product
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25554455.svg)](https://doi.org/10.5281/zenodo.25554455)
+
 An independent answer to the **Natarajan branch** of Hanneke–Moran–Waknine,
 [COLT 2024, Open Question 6](https://proceedings.mlr.press/v247/hanneke24c/hanneke24c.pdf#page=3).
 See [the source lock](TARGET.md) and [the paper](paper/main.pdf).
